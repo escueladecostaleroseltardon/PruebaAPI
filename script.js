@@ -40,7 +40,7 @@ async function getUsers() {
         if (data.success) {
             displayUsers(data.data);
         } else {
-            showError('Error al cargar usuarios: ' + data.message);
+            showError('Error al cargar costaleros: ' + data.message);
         }
     } catch (error) {
         showError('Error de conexión: ' + error.message);
@@ -53,7 +53,7 @@ async function getUsers() {
 // Agregar usuario
 async function addUser(userData) {
     try {
-        showNotification('Agregando usuario...', 'info');
+        showNotification('Agregando costalero...', 'info');
 
         const response = await fetch(API_URL, {
             method: 'POST',
@@ -69,7 +69,7 @@ async function addUser(userData) {
         const data = await response.json();
 
         if (data.success) {
-            showNotification('✅ Usuario agregado correctamente', 'success');
+            showNotification('✅ Costalero agregado correctamente', 'success');
             getUsers();
             resetForm();
         } else {
@@ -84,7 +84,7 @@ async function addUser(userData) {
 // Actualizar usuario
 async function updateUser(id, userData) {
     try {
-        showNotification('Actualizando usuario...', 'info');
+        showNotification('Actualizando costalero...', 'info');
 
         const response = await fetch(API_URL, {
             method: 'POST',
@@ -101,7 +101,7 @@ async function updateUser(id, userData) {
         const data = await response.json();
 
         if (data.success) {
-            showNotification('✅ Usuario actualizado correctamente', 'success');
+            showNotification('✅ Costalero actualizado correctamente', 'success');
             getUsers();
             resetForm();
         } else {
@@ -115,12 +115,12 @@ async function updateUser(id, userData) {
 
 // Eliminar usuario
 async function deleteUser(id) {
-    if (!confirm('¿Estás seguro de eliminar este usuario?')) {
+    if (!confirm('¿Estás seguro de eliminar este costalero?')) {
         return;
     }
 
     try {
-        showNotification('Eliminando usuario...', 'info');
+        showNotification('Eliminando costalero...', 'info');
 
         const response = await fetch(API_URL, {
             method: 'POST',
@@ -136,7 +136,7 @@ async function deleteUser(id) {
         const data = await response.json();
 
         if (data.success) {
-            showNotification('✅ Usuario eliminado correctamente', 'success');
+            showNotification('✅ Costalero eliminado correctamente', 'success');
             getUsers();
         } else {
             showNotification('❌ Error: ' + data.message, 'error');
@@ -157,7 +157,7 @@ function displayUsers(users) {
         usersContainer.innerHTML = `
             <div class="empty-state">
                 <h3>📭 No hay usuarios</h3>
-                <p>Agrega tu primer usuario usando el formulario de arriba</p>
+                <p>Agrega tu primer costalero usando el formulario de arriba</p>
             </div>
         `;
         return;
